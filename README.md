@@ -15,8 +15,16 @@ studio](https://github.com/killianarts/almighty-bolt-studio), for any app.
 
 ## Use it
 
-Put this repository where ASDF finds it, beside almighty-bolt, and depend on
-both:
+Say where it and the library are in a file called `.vend-registry` at the root
+of your project:
+
+```
+almighty-bolt https://github.com/killianarts/almighty-bolt.git
+almighty-bolt-prototype https://github.com/killianarts/almighty-bolt-prototype.git
+```
+
+Name both in your system, and fetch them into `vendored/` with `vend get`
+([vend](https://github.com/fosskers/vend) 0.4 or later):
 
 ```lisp
 (defsystem "my-app"
@@ -33,9 +41,10 @@ can be in it by name, and `set-window-themes` says which themes windows are in:
 (bolt:set-window-themes :light :prototype-paper :dark :prototype)
 ```
 
-To see every widget in it, load it with the library's examples and pick it at
-the top of the gallery: `(bolt:open-app
-'almighty-bolt-examples/gallery:make-gallery :width 960 :height 760)`.
+To see every widget in it, add `almighty-bolt-almighty` too, which the library's
+examples are drawn in, load `almighty-bolt-examples`, and pick it at the top of
+the gallery: `(bolt:open-app 'almighty-bolt-examples/gallery:make-gallery :width
+960 :height 760)`.
 
 ## A theme of your own
 
